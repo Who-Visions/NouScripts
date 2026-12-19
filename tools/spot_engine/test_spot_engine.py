@@ -253,6 +253,19 @@ class SpotEngineTest(unittest.TestCase):
         self.assertEqual((track[28]["x"], track[28]["y"]), (100.0, 50.0))
         self.assertNotEqual(track[18]["x"], 100.0)
 
+    def test_xmas_theme_off_by_default_and_date_gated_dec_1_to_26(self):
+        import datetime as dt
+        P, _ = self._post()
+        self.assertEqual(P.resolve_theme(None, day=dt.date(2026, 12, 25), env={}), "default")
+        self.assertEqual(P.resolve_theme("off", day=dt.date(2026, 12, 25), env={}), "default")
+        self.assertEqual(P.resolve_theme("on", day=dt.date(2026, 7, 4), env={}), "xmas")
+        self.assertEqual(P.resolve_theme("xmas", day=dt.date(2026, 7, 4), env={}), "xmas")
+        self.assertEqual(P.resolve_theme("auto", day=dt.date(2026, 11, 30), env={}), "default")
+        self.assertEqual(P.resolve_theme("auto", day=dt.date(2026, 12, 1), env={}), "xmas")
+        self.assertEqual(P.resolve_theme("auto", day=dt.date(2026, 12, 26), env={}), "xmas")
+        self.assertEqual(P.resolve_theme("auto", day=dt.date(2026, 12, 27), env={}), "default")
+        self.assertEqual(P.resolve_theme(None, day=dt.date(2026, 12, 10), env={"NOUGEN_THEME": "auto"}), "xmas")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,96 @@
+{
+  "name": "nou-xmas",
+  "version": "1.0.0",
+  "description": "Broadcast-grade Christmas theme variant for Nou news, AMV, and spot lower-thirds, palettes, and captions.",
+  "defaultMode": "off",
+  "modes": ["off", "auto", "on"],
+  "dateWindow": {
+    "month": 12,
+    "startDay": 1,
+    "endDay": 26
+  },
+  "palette": {
+    "--bg": "#141615",
+    "--panel": "#1c201e",
+    "--panel-solid": "#1c201e",
+    "--panel-2": "#242a27",
+    "--panel-hover": "#2d3531",
+    "--line": "#323b36",
+    "--line-subtle": "#262d29",
+    "--text": "#f4efe6",
+    "--muted": "#c2bdb2",
+    "--faint": "#848076",
+    "--accent-crimson": "#c94a4a",
+    "--accent-crimson-bright": "#e05a5a",
+    "--accent-pine": "#2d5a43",
+    "--accent-pine-bright": "#6eb38c",
+    "--accent-gold": "#e8c070",
+    "--accent-iris": "#bc8cff",
+    "--accent-green": "#6eb38c",
+    "--status-verified-text": "#6eb38c",
+    "--status-verified-bg": "rgba(110, 179, 140, 0.14)",
+    "--status-verified-border": "#6eb38c",
+    "--status-pending-text": "#e8c070",
+    "--status-pending-bg": "rgba(232, 192, 112, 0.14)",
+    "--status-pending-border": "#e8c070",
+    "--status-conflict-text": "#e05a5a",
+    "--status-conflict-bg": "rgba(224, 90, 90, 0.14)",
+    "--status-conflict-border": "#e05a5a",
+    "--danger": "#e05a5a",
+    "--warn": "#e8c070",
+    "--focus": "#e8c070",
+    "--control-ink": "#141615"
+  },
+  "lowerThirds": {
+    "news": {
+      "plateBg": "rgba(20, 22, 21, 0.94)",
+      "plateBorder": "#323b36",
+      "accentBar": "#c94a4a",
+      "kickerColor": "#e8c070",
+      "titleColor": "#f4efe6",
+      "subtitleColor": "#c2bdb2",
+      "ruleColor": "#2d5a43"
+    },
+    "amv": {
+      "plateBg": "rgba(20, 22, 21, 0.88)",
+      "plateBorder": "#e8c070",
+      "accentBar": "#e8c070",
+      "kickerColor": "#6eb38c",
+      "titleColor": "#f4efe6",
+      "subtitleColor": "#c2bdb2",
+      "ruleColor": "#c94a4a"
+    },
+    "spot": {
+      "plateBg": "rgba(28, 32, 30, 0.94)",
+      "plateBorder": "#2d5a43",
+      "accentBar": "#6eb38c",
+      "kickerColor": "#e05a5a",
+      "titleColor": "#f4efe6",
+      "subtitleColor": "#c2bdb2",
+      "ruleColor": "#e8c070"
+    }
+  },
+  "captions": {
+    "news": {
+      "bg": "rgba(20, 22, 21, 0.88)",
+      "border": "#323b36",
+      "accent": "#c94a4a",
+      "text": "#f4efe6",
+      "highlight": "#e8c070"
+    },
+    "amv": {
+      "bg": "rgba(20, 22, 21, 0.80)",
+      "border": "#e8c070",
+      "accent": "#e8c070",
+      "text": "#f4efe6",
+      "highlight": "#6eb38c"
+    },
+    "spot": {
+      "bg": "rgba(20, 22, 21, 0.86)",
+      "border": "#2d5a43",
+      "accent": "#6eb38c",
+      "text": "#f4efe6",
+      "highlight": "#e05a5a"
+    }
+  }
+}

@@ -15,6 +15,7 @@ Nou Scripts node_modules/.bin/electron).
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import os
 import shutil
@@ -26,6 +27,25 @@ HERE = Path(__file__).resolve().parent
 NOUSCRIPTS = HERE.parents[2]
 VISION_PY = os.environ.get("NOUGEN_VISION_PY", str(Path.home() / ".nougen/venvs/spot-vision/bin/python"))
 ELECTRON = os.environ.get("NOUGEN_ELECTRON", str(NOUSCRIPTS / "node_modules/.bin/electron"))
+
+
+# ---------- theme (pure, tested) ----------
+
+def is_christmas_window(day: _dt.date | None = None) -> bool:
+    """True when `day` is in December 1–26 inclusive."""
+    d = day or _dt.date.today()
+    return d.month == 12 and 1 <= d.day <= 26
+
+
+def resolve_theme(mode: str | None = None, day: _dt.date | None = None, env: dict | None = None) -> str:
+    """Resolve active overlay theme ('default' | 'xmas'). OFF by default."""
+    env_map = os.environ if env is None else env
+    raw = (mode if mode is not None else env_map.get("NOUGEN_THEME", "off")).strip().lower()
+    if raw in ("on", "xmas"):
+        return "xmas"
+    if raw == "auto":
+        return "xmas" if is_christmas_window(day) else "default"
+    return "default"
 
 
 # ---------- captions (pure, tested) ----------
@@ -158,7 +178,11 @@ def run(build: Path, profile_path: Path, lines: Path) -> Path:
           frames / "f_%03d.png"])
     _run([VISION_PY, HERE / "track.py", frames, profile_path, frames])
     cues = captions(build, profile, lines)
-    data = {k: profile[k] for k in ("fps", "wheels", "wordmark", "supers", "terminal", "end_card", "caption_layout") if k in profile}
+    data = {k: profile[k] for k in ("fps", "wheels", "wordmark", "supers", "terminal", "end_card", "caption_layout", "lower_thirds") if k in profile}
+    theme_day = _dt.date.fromisoformat(profile["theme_date"]) if "theme_date" in profile else None
+    resolved_theme = resolve_theme(profile.get("theme"), day=theme_day)
+    if resolved_theme != "default":
+        data["theme"] = resolved_theme
     data["track"] = json.loads((frames / "wheel_track.json").read_text())
     data["captions"] = cues
     data_path = build / "overlay_data.json"
