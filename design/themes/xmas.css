@@ -16,7 +16,7 @@
   --muted: #c2bdb2;
   --faint: #848076;
   --accent-crimson: #c94a4a;
-  --accent-crimson-bright: #e05a5a;
+  --accent-crimson-bright: #f58a8a;
   --accent-pine: #2d5a43;
   --accent-pine-bright: #6eb38c;
   --accent-gold: #e8c070;
@@ -24,7 +24,7 @@
   --gold: #e8c070;
   --ok: #6eb38c;
   --warn: #e8c070;
-  --danger: #e05a5a;
+  --danger: #f58a8a;
   --focus: #e8c070;
   --control-ink: #141615;
 
@@ -58,7 +58,7 @@
   --lt-bg: rgba(28, 32, 30, 0.94);
   --lt-border: #2d5a43;
   --lt-accent: #6eb38c;
-  --lt-kicker: #e05a5a;
+  --lt-kicker: #f58a8a;
   --lt-rule: #e8c070;
 }
 
@@ -73,7 +73,7 @@
   --cap-bg: rgba(20, 22, 21, 0.86);
   --cap-border: #2d5a43;
   --cap-accent: #6eb38c;
-  --cap-highlight: #e05a5a;
+  --cap-highlight: #f58a8a;
 }
 
 /* Lower-third structural styles */

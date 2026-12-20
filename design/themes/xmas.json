@@ -21,7 +21,7 @@
     "--muted": "#c2bdb2",
     "--faint": "#848076",
     "--accent-crimson": "#c94a4a",
-    "--accent-crimson-bright": "#e05a5a",
+    "--accent-crimson-bright": "#f58a8a",
     "--accent-pine": "#2d5a43",
     "--accent-pine-bright": "#6eb38c",
     "--accent-gold": "#e8c070",
@@ -33,10 +33,10 @@
     "--status-pending-text": "#e8c070",
     "--status-pending-bg": "rgba(232, 192, 112, 0.14)",
     "--status-pending-border": "#e8c070",
-    "--status-conflict-text": "#e05a5a",
+    "--status-conflict-text": "#f58a8a",
     "--status-conflict-bg": "rgba(224, 90, 90, 0.14)",
     "--status-conflict-border": "#e05a5a",
-    "--danger": "#e05a5a",
+    "--danger": "#f58a8a",
     "--warn": "#e8c070",
     "--focus": "#e8c070",
     "--control-ink": "#141615"
@@ -64,7 +64,7 @@
       "plateBg": "rgba(28, 32, 30, 0.94)",
       "plateBorder": "#2d5a43",
       "accentBar": "#6eb38c",
-      "kickerColor": "#e05a5a",
+      "kickerColor": "#f58a8a",
       "titleColor": "#f4efe6",
       "subtitleColor": "#c2bdb2",
       "ruleColor": "#e8c070"
@@ -90,7 +90,7 @@
       "border": "#2d5a43",
       "accent": "#6eb38c",
       "text": "#f4efe6",
-      "highlight": "#e05a5a"
+      "highlight": "#f58a8a"
     }
   }
 }
