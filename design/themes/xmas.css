@@ -1,0 +1,142 @@
+/* Nou Christmas Theme Variant (OFF by default; opt-in via [data-theme="xmas"])
+ * Follows DESIGN.md materiality: opaque graphite-pine surfaces, 1px dividers,
+ * matte holly crimson, evergreen pine, and champagne gold. Zero blur halos or neon gradients.
+ */
+
+:root[data-theme="xmas"],
+[data-theme="xmas"] {
+  --bg: #141615;
+  --panel: #1c201e;
+  --panel-solid: #1c201e;
+  --panel-2: #242a27;
+  --panel-hover: #2d3531;
+  --line: #323b36;
+  --line-subtle: #262d29;
+  --text: #f4efe6;
+  --muted: #c2bdb2;
+  --faint: #848076;
+  --accent-crimson: #c94a4a;
+  --accent-crimson-bright: #f58a8a;
+  --accent-pine: #2d5a43;
+  --accent-pine-bright: #6eb38c;
+  --accent-gold: #e8c070;
+  --accent-green: #6eb38c;
+  --gold: #e8c070;
+  --ok: #6eb38c;
+  --warn: #e8c070;
+  --danger: #f58a8a;
+  --focus: #e8c070;
+  --control-ink: #141615;
+
+  /* Lower-third defaults (news) */
+  --lt-bg: rgba(20, 22, 21, 0.94);
+  --lt-border: #323b36;
+  --lt-accent: #c94a4a;
+  --lt-kicker: #e8c070;
+  --lt-title: #f4efe6;
+  --lt-sub: #c2bdb2;
+  --lt-rule: #2d5a43;
+
+  /* Caption defaults (news) */
+  --cap-bg: rgba(20, 22, 21, 0.88);
+  --cap-border: #323b36;
+  --cap-accent: #c94a4a;
+  --cap-text: #f4efe6;
+  --cap-highlight: #e8c070;
+}
+
+/* Variant modifiers for AMV and Spots */
+[data-theme="xmas"] .nou-lt--amv {
+  --lt-bg: rgba(20, 22, 21, 0.88);
+  --lt-border: #e8c070;
+  --lt-accent: #e8c070;
+  --lt-kicker: #6eb38c;
+  --lt-rule: #c94a4a;
+}
+
+[data-theme="xmas"] .nou-lt--spot {
+  --lt-bg: rgba(28, 32, 30, 0.94);
+  --lt-border: #2d5a43;
+  --lt-accent: #6eb38c;
+  --lt-kicker: #f58a8a;
+  --lt-rule: #e8c070;
+}
+
+[data-theme="xmas"] .nou-caption--amv {
+  --cap-bg: rgba(20, 22, 21, 0.80);
+  --cap-border: #e8c070;
+  --cap-accent: #e8c070;
+  --cap-highlight: #6eb38c;
+}
+
+[data-theme="xmas"] .nou-caption--spot {
+  --cap-bg: rgba(20, 22, 21, 0.86);
+  --cap-border: #2d5a43;
+  --cap-accent: #6eb38c;
+  --cap-highlight: #f58a8a;
+}
+
+/* Lower-third structural styles */
+.nou-lt {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 18px 12px 20px;
+  background: var(--lt-bg, rgba(20, 20, 20, 0.94));
+  border: 1px solid var(--lt-border, #2f2f3a);
+  border-left: 4px solid var(--lt-accent, #e8b86d);
+  border-radius: 6px;
+  color: var(--lt-title, #f2eee6);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.nou-lt__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--lt-kicker, #e8b86d);
+}
+
+.nou-lt__title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--lt-title, #f2eee6);
+}
+
+.nou-lt__sub {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--lt-sub, #bdb8ad);
+  padding-top: 4px;
+  border-top: 1px solid var(--lt-rule, #2f2f3a);
+}
+
+/* Caption structural styles */
+.nou-caption {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--cap-bg, rgba(0, 0, 0, 0.72));
+  border: 1px solid var(--cap-border, #2f2f3a);
+  border-bottom: 2px solid var(--cap-accent, #e8b86d);
+  border-radius: 8px;
+  color: var(--cap-text, #f2eee6);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: border-color 120ms ease-out;
+}
+
+.nou-caption strong,
+.nou-caption .nou-caption__hi {
+  color: var(--cap-highlight, #e8b86d);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nou-lt,
+  .nou-caption {
+    transition-duration: 0ms;
+  }
+}

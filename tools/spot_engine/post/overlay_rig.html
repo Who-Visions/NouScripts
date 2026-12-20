@@ -17,6 +17,53 @@ const MONO = '"SF Mono", SFMono-Regular, Menlo, monospace';
 const ctx = document.getElementById('c').getContext('2d');
 let D = null;
 
+// Theme palettes (OFF by default; toggleable via D.theme or ?theme=xmas|auto|off)
+const THEME_PALETTES = {
+  default: {
+    accent: '#e8b86d',
+    lowerThirds: {
+      news: { plateBg: 'rgba(20,20,20,0.94)', plateBorder: '#2f2f3a', accentBar: '#e8b86d', kickerColor: '#e8b86d', titleColor: '#f2eee6', subtitleColor: '#bdb8ad', ruleColor: '#2f2f3a' },
+      amv:  { plateBg: 'rgba(20,20,20,0.88)', plateBorder: '#bc8cff', accentBar: '#bc8cff', kickerColor: '#bc8cff', titleColor: '#f2eee6', subtitleColor: '#bdb8ad', ruleColor: '#2f2f3a' },
+      spot: { plateBg: 'rgba(24,24,26,0.94)', plateBorder: '#2f2f3a', accentBar: '#a9c79b', kickerColor: '#e8b86d', titleColor: '#f2eee6', subtitleColor: '#bdb8ad', ruleColor: '#2f2f3a' },
+    },
+    captions: {
+      news: { bg: 'rgba(0,0,0,0.55)', border: null, accent: null, text: '#FFFFFF' },
+      amv:  { bg: 'rgba(0,0,0,0.55)', border: null, accent: null, text: '#FFFFFF' },
+      spot: { bg: 'rgba(0,0,0,0.55)', border: null, accent: null, text: '#FFFFFF' },
+    },
+  },
+  xmas: {
+    accent: '#e8c070',
+    lowerThirds: {
+      news: { plateBg: 'rgba(20,22,21,0.94)', plateBorder: '#323b36', accentBar: '#c94a4a', kickerColor: '#e8c070', titleColor: '#f4efe6', subtitleColor: '#c2bdb2', ruleColor: '#2d5a43' },
+      amv:  { plateBg: 'rgba(20,22,21,0.88)', plateBorder: '#e8c070', accentBar: '#e8c070', kickerColor: '#6eb38c', titleColor: '#f4efe6', subtitleColor: '#c2bdb2', ruleColor: '#c94a4a' },
+      spot: { plateBg: 'rgba(28,32,30,0.94)', plateBorder: '#2d5a43', accentBar: '#6eb38c', kickerColor: '#f58a8a', titleColor: '#f4efe6', subtitleColor: '#c2bdb2', ruleColor: '#e8c070' },
+    },
+    captions: {
+      news: { bg: 'rgba(20,22,21,0.88)', border: '#323b36', accent: '#c94a4a', text: '#f4efe6' },
+      amv:  { bg: 'rgba(20,22,21,0.80)', border: '#e8c070', accent: '#e8c070', text: '#f4efe6' },
+      spot: { bg: 'rgba(20,22,21,0.86)', border: '#2d5a43', accent: '#6eb38c', text: '#f4efe6' },
+    },
+  },
+};
+
+function isChristmasWindow(dateStr) {
+  let d = new Date();
+  if (dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr).trim());
+    d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(dateStr);
+  }
+  return d.getMonth() + 1 === 12 && d.getDate() >= 1 && d.getDate() <= 26;
+}
+
+function activeTheme() {
+  const q = new URLSearchParams(location.search).get('theme');
+  const raw = String(q || (D && D.theme) || 'off').trim().toLowerCase();
+  if (raw === 'on' || raw === 'xmas') return THEME_PALETTES.xmas;
+  if (raw === 'auto') return isChristmasWindow(D && D.theme_date) ? THEME_PALETTES.xmas : THEME_PALETTES.default;
+  return THEME_PALETTES.default;
+}
+
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -128,8 +175,43 @@ function endCard(f) {
   text(e.footer, W / 2, H * 0.955, { size: 24, weight: 500, color: '#2A3036', alpha: a, shadow: false });
 }
 
+function lowerThirds(f) {
+  const th = activeTheme();
+  for (const lt of D.lower_thirds || []) {
+    const a = fade(f, lt.from, lt.to, 4, 4);
+    if (a <= 0) continue;
+    const style = th.lowerThirds[lt.variant || 'news'] || th.lowerThirds.news;
+    const x = lt.x !== undefined ? W * lt.x : 96;
+    const y = lt.y !== undefined ? H * lt.y : H * 0.78;
+    const padX = 24, padY = 16;
+    ctx.save();
+    ctx.font = `700 34px ${SANS}`;
+    const titleW = ctx.measureText(lt.title || '').width;
+    ctx.font = `500 22px ${SANS}`;
+    const subW = lt.subtitle ? ctx.measureText(lt.subtitle).width : 0;
+    const boxW = Math.max(360, Math.max(titleW, subW) + padX * 2 + 12);
+    const boxH = lt.subtitle ? 124 : 84;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = style.plateBg;
+    ctx.beginPath(); ctx.roundRect(x, y, boxW, boxH, 8); ctx.fill();
+    ctx.strokeStyle = style.plateBorder; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = style.accentBar;
+    ctx.beginPath(); ctx.roundRect(x, y, 6, boxH, [8, 0, 0, 8]); ctx.fill();
+    if (lt.subtitle) {
+      ctx.strokeStyle = style.ruleColor; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x + padX, y + 78); ctx.lineTo(x + boxW - padX, y + 78); ctx.stroke();
+    }
+    ctx.restore();
+    if (lt.kicker) text(lt.kicker.toUpperCase(), x + padX, y + 22, { size: 15, weight: 700, color: style.kickerColor, align: 'left', track: 2.2, alpha: a, shadow: false });
+    text(lt.title || '', x + padX, y + (lt.kicker ? 52 : 42), { size: 34, weight: 700, color: style.titleColor, align: 'left', alpha: a, shadow: false });
+    if (lt.subtitle) text(lt.subtitle, x + padX, y + 100, { size: 22, weight: 500, color: style.subtitleColor, align: 'left', alpha: a, shadow: false });
+  }
+}
+
 function captions(f) {
   const c = D.caption_layout || {};
+  const th = activeTheme();
+  const capStyle = th.captions[c.variant || 'spot'] || th.captions.spot;
   for (const cue of D.captions || []) {
     const a = fade(f, cue.from, cue.to, 3, 3);
     if (a <= 0) continue;
@@ -139,15 +221,19 @@ function captions(f) {
     ctx.save();
     ctx.font = `600 34px ${SANS}`;
     const w = ctx.measureText(cue.text).width + 44;
-    ctx.globalAlpha = a * 0.55; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, y - 30, w, 60, 10); ctx.fill();
+    const rx = W / 2 - w / 2, ry = y - 30;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = capStyle.bg; ctx.beginPath(); ctx.roundRect(rx, ry, w, 60, 10); ctx.fill();
+    if (capStyle.border) { ctx.strokeStyle = capStyle.border; ctx.lineWidth = 1.5; ctx.stroke(); }
+    if (capStyle.accent) { ctx.fillStyle = capStyle.accent; ctx.fillRect(rx + 12, ry + 57, w - 24, 3); }
     ctx.restore();
-    text(cue.text, W / 2, y, { size: 34, weight: 600, alpha: a, shadow: false });
+    text(cue.text, W / 2, y, { size: 34, weight: 600, color: capStyle.text, alpha: a, shadow: false });
   }
 }
 
 window.renderOverlay = function (f) {
   ctx.clearRect(0, 0, W, H);
-  drawWheels(f); wordmark(f); supers(f); terminal(f); endCard(f); captions(f);
+  drawWheels(f); wordmark(f); supers(f); terminal(f); endCard(f); lowerThirds(f); captions(f);
 };
 
 fetch(new URLSearchParams(location.search).get('data') || 'overlay_data.json')
